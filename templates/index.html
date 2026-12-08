@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Alzheimer MRI Analyzer</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <header class="navbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🧠
+            </div>
+
+            <div>
+
+                <h1>
+                    Alzheimer MRI Analyzer
+                </h1>
+
+                <span>
+                    AI-Powered MRI Classification
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            AI Model Ready
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="container">
+
+        <!-- INTRO -->
+
+        <section class="hero">
+
+            <div class="hero-text">
+
+                <span class="eyebrow">
+                    RESNET18 • 3-CLASS CLASSIFICATION
+                </span>
+
+                <h2>
+                    MRI Analysis
+                    <br>
+                    <span>Made Simple.</span>
+                </h2>
+
+                <p>
+                    Upload an MRI scan and let the trained
+                    ResNet18 model analyze the image across
+                    three classification categories.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             UPLOAD CARD
+        ================================================== -->
+
+        <section
+            class="upload-card"
+            id="uploadCard"
+        >
+
+            <div
+                class="drop-zone"
+                id="dropZone"
+            >
+
+                <div class="upload-icon">
+                    📤
+                </div>
+
+                <h3>
+                    Upload MRI Scan
+                </h3>
+
+                <p>
+                    Drag and drop your MRI image here
+                </p>
+
+                <span class="or">
+                    or
+                </span>
+
+                <label
+                    for="fileInput"
+                    class="browse-button"
+                >
+                    Browse Image
+                </label>
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".jpg,.jpeg,.png,.bmp,.webp"
+                    hidden
+                >
+
+                <p class="file-info">
+                    JPG, JPEG, PNG, BMP or WEBP
+                </p>
+
+            </div>
+
+
+            <!-- IMAGE PREVIEW -->
+
+            <div
+                class="preview-container hidden"
+                id="previewContainer"
+            >
+
+                <div class="preview-header">
+
+                    <span>
+                        MRI Preview
+                    </span>
+
+                    <button
+                        class="remove-button"
+                        id="removeButton"
+                        type="button"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+                <div class="image-preview">
+
+                    <img
+                        id="imagePreview"
+                        src=""
+                        alt="MRI preview"
+                    >
+
+                </div>
+
+                <div class="selected-file">
+
+                    <span id="fileName">
+                        MRI image
+                    </span>
+
+                </div>
+
+                <button
+                    class="analyze-button"
+                    id="analyzeButton"
+                    type="button"
+                >
+                    <span>🔍</span>
+                    Analyze MRI
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             LOADING
+        ================================================== -->
+
+        <section
+            class="loading-card hidden"
+            id="loadingCard"
+        >
+
+            <div class="loader"></div>
+
+            <h3>
+                Analyzing MRI Scan
+            </h3>
+
+            <p>
+                ResNet18 is processing the image...
+            </p>
+
+            <div class="loading-bar">
+
+                <div class="loading-progress"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             RESULT DASHBOARD
+        ================================================== -->
+
+        <section
+            class="result-dashboard hidden"
+            id="resultDashboard"
+        >
+
+            <div class="result-header">
+
+                <div>
+
+                    <span class="eyebrow">
+                        ANALYSIS COMPLETE
+                    </span>
+
+                    <h2>
+                        MRI Classification Result
+                    </h2>
+
+                </div>
+
+                <div
+                    class="result-icon"
+                    id="resultIcon"
+                >
+                    ✓
+                </div>
+
+            </div>
+
+
+            <!-- PRIMARY RESULT -->
+
+            <div
+                class="prediction-card"
+                id="predictionCard"
+            >
+
+                <div class="prediction-label">
+                    AI PREDICTION
+                </div>
+
+                <div
+                    class="prediction-name"
+                    id="predictionName"
+                >
+                    Normal
+                </div>
+
+                <div class="confidence-wrapper">
+
+                    <div class="confidence-label">
+
+                        <span>
+                            Model Confidence
+                        </span>
+
+                        <strong id="confidenceValue">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div class="confidence-track">
+
+                        <div
+                            class="confidence-fill"
+                            id="confidenceFill"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROBABILITIES -->
+
+            <div class="probability-section">
+
+                <div class="section-heading">
+
+                    <h3>
+                        Classification Probabilities
+                    </h3>
+
+                    <span>
+                        Model output
+                    </span>
+
+                </div>
+
+
+                <div class="probability-item">
+
+                    <div class="probability-top">
+
+                        <span>
+                            <span class="class-dot alzheimer-dot"></span>
+                            Alzheimers
+                        </span>
+
+                        <strong id="alzheimersProbability">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div class="probability-track">
+
+                        <div
+                            class="probability-fill alzheimer-fill"
+                            id="alzheimersBar"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="probability-item">
+
+                    <div class="probability-top">
+
+                        <span>
+                            <span class="class-dot mci-dot"></span>
+                            MCI
+                        </span>
+
+                        <strong id="mciProbability">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div class="probability-track">
+
+                        <div
+                            class="probability-fill mci-fill"
+                            id="mciBar"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="probability-item">
+
+                    <div class="probability-top">
+
+                        <span>
+                            <span class="class-dot normal-dot"></span>
+                            Normal
+                        </span>
+
+                        <strong id="normalProbability">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div class="probability-track">
+
+                        <div
+                            class="probability-fill normal-fill"
+                            id="normalBar"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DISCLAIMER -->
+
+            <div class="disclaimer">
+
+                <div class="disclaimer-icon">
+                    ⚠
+                </div>
+
+                <div>
+
+                    <strong>
+                        Important Notice
+                    </strong>
+
+                    <p>
+                        This application is intended for
+                        research and educational purposes only.
+                        The AI prediction is not a medical
+                        diagnosis and should not replace
+                        evaluation by a qualified healthcare
+                        professional.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- NEW ANALYSIS -->
+
+            <button
+                class="new-analysis-button"
+                id="newAnalysisButton"
+                type="button"
+            >
+                ↻ Upload Another MRI
+            </button>
+
+        </section>
+
+
+        <!-- =================================================
+             ERROR
+        ================================================== -->
+
+        <div
+            class="error-message hidden"
+            id="errorMessage"
+        >
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <p>
+            Alzheimer MRI Analyzer
+        </p>
+
+        <span>
+            ResNet18 • AI Research Application
+        </span>
+
+    </footer>
+
+
+    <script
+        src="{{ url_for('static', filename='js/script.js') }}"
+    ></script>
+
+</body>
+
+</html>
